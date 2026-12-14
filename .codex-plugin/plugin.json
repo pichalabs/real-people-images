@@ -1,0 +1,35 @@
+{
+  "name": "real-people-images",
+  "version": "0.1.0",
+  "description": "Generate natural, believable images of people anywhere in the world, in their real towns, with correct eye lines, pointing and room layouts.",
+  "author": {
+    "name": "PichaLabs",
+    "url": "https://github.com/pichalabs"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "image-generation",
+    "representation",
+    "photography",
+    "illustration",
+    "global"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Real People Images",
+    "shortDescription": "Real-looking people, anywhere",
+    "developerName": "PichaLabs",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "A candid photo of a grandmother making rotis in a Pune flat.",
+      "Two colleagues talking over coffee in a Lyon office kitchen.",
+      "Football fans watching a match in a bar in Guadalajara."
+    ]
+  },
+  "homepage": "https://github.com/pichalabs/real-people-images",
+  "repository": "https://github.com/pichalabs/real-people-images"
+}

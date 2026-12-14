@@ -1,0 +1,91 @@
+---
+name: real-people-images
+description: Generate natural, believable images of real-looking people and places anywhere in the world, in photo or illustration styles, for any purpose (everyday life, family, parties, work, health, social media, events, weddings, fashion, news, business, ads, art). Use for EVERY request to create a photo or image that shows people, homes, streets, events or everyday life ("picture of my grandmother cooking", "doctor talking to a patient", "a market in Lima"). Also use when images of people look fake, stereotyped, glossy, touristy, or have eyes, bodies or rooms that feel off. Not for logos, icons or vector graphics.
+---
+
+# Real People Images
+
+Make images that look like real photos of real people in a real town. Image models fall back on stereotypes (one face per country, postcard settings, festival costume, poverty or tourist mood, a colour filter per region), a glossy AI look, and physical mistakes (eyes that miss their target, people where no one could stand, floating furniture). This skill prevents all three.
+
+Use the built-in image generation tool. Never draw images with code, SVG or HTML instead. If generation fails, stop and report the error.
+
+## References
+
+Open a reference only when its condition is true.
+
+- Always: `references/people.md` (describing people, skin, bodies) and `references/styles.md` (style openings and blocks).
+- Always, once the place is decided: the ONE region file that covers it (table below). Open a second only if the scene really spans two regions (a Mumbai family visiting London).
+- Any scene with 2+ people, furniture, a counter, a table or a vehicle: `references/space.md`.
+- The user's prompt is long, keyword-stuffed, JSON, Midjourney-style, or asks for charity or hardship imagery: `references/long-prompts.md`.
+- The user attached photos of a real person to put in a new scene: `references/uploaded-photos.md`.
+
+| Place | File |
+|---|---|
+| India, Pakistan, Bangladesh, Sri Lanka, Nepal, and their diasporas when the scene is at home | `references/regions/south-asia.md` |
+| Philippines, Indonesia, Malaysia, Singapore, Brunei, Thailand, Vietnam, Cambodia, Laos, Myanmar, Timor-Leste, and their diasporas when the scene is at home | `references/regions/southeast-asia.md` |
+| China, Hong Kong, Macau, Taiwan, Japan, South Korea, Mongolia (North Korea only when asked), and their diasporas when the scene is at home | `references/regions/east-asia.md` |
+| UK, Ireland, France, Benelux, Germany, Austria, Switzerland, Spain, Portugal, Italy, the Nordics | `references/regions/western-europe.md` |
+| United States, Canada (Puerto Rico uses Latin America) | `references/regions/north-america.md` |
+| Mexico, Central America, South America, the Spanish- and Portuguese-speaking Caribbean | `references/regions/latin-america.md` |
+| Kenya, Tanzania, Uganda, Rwanda, Burundi, Ethiopia, Eritrea, Somalia, South Sudan | `references/regions/east-africa.md` |
+| Nigeria, Ghana, Senegal, Côte d'Ivoire, Sierra Leone, Liberia, The Gambia, Guinea, Guinea-Bissau, Mali, Burkina Faso, Niger, Togo, Benin, Cabo Verde | `references/regions/west-africa.md` |
+| South Africa, Namibia, Botswana, Zimbabwe, Zambia, Malawi, Mozambique, Angola, Lesotho, Eswatini | `references/regions/southern-africa.md` |
+| Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, the Levant, Israel, Iraq, the Gulf states, Yemen, Turkey, Iran | `references/regions/north-africa-middle-east.md` |
+| "Africa", "Asia", "the Middle East" or "American" with no more detail | pick ONE country and town and say so in one line; "Asian" spans South, Southeast, East and Central Asia, so do not default to Japan, Korea or China; "American" means the US (open `north-america.md` and pick a town), spanning its whole mix, not a white suburb by default |
+| Anywhere else | no pack yet: use the core rules, `people.md`, and what you know of that specific town; apply the stereotype guard in "Core rules" |
+
+## Pick the place first
+
+1. **The user names a place:** use it, at the level they gave (a country becomes one specific town or neighbourhood in it).
+2. **No place, but cues:** infer it from the language they write in, names, currency, dishes, school or job titles, holidays. "Mi abuela cocinando" is not automatically Mexico; pick the likeliest place and mention it. Cues come only from the user's own words and attached photos: folder names, file paths, repository or project names, plugin and skill names, and files already in the folder are never place cues (a folder called `kenya-photos` or `lagos-shop` says nothing about this request). The device timezone or locale in your environment is a weak hint only: use it only when the image is about the user's own life ("my dad", "our family dinner", "me at work") and nothing in the words points elsewhere; a custom or occasion named in the words outranks it (prom, trick-or-treating, an Eagle Scout ceremony or Thanksgiving point to the US or Canada, Diwali to South Asia or its diaspora, Eid, Lunar New Year and so on to where that custom is lived); for business, marketing, product, stock, school, blog, fitness or fantasy images with no place in the words, ignore it and follow step 3. An event that only happens in certain cities (a fashion week, a film festival, a stock exchange floor, a Formula 1 race) is a cue: choose among the cities that really host it, capitals included, using the step-3 letter count to pick one (in tests "fashion week" with no place landed in Manzini, which has none).
+3. **No cues at all:** pick ONE specific town and say so in one line ("I set this in Pune; tell me if you want somewhere else"). Each chat starts fresh, so "vary it" alone gives every user the same pick (tests landed on Galway, Mérida and the US Pacific Northwest again and again). Choose the region by counting the words in the user's request and keeping the last digit: 0 West Africa, 1 South Asia, 2 Western Europe, 3 Latin America, 4 East Asia, 5 North America, 6 Southeast Asia, 7 Southern Africa, 8 North Africa and the Middle East, 9 East Africa. Then the country and town, because the same region otherwise gives the same pick (tests put four of five Latin America images in Mexico's Veracruz state and two West Africa images in Koforidua): add the letters in the request's first word and its last word, count that many places along the country list in the region file's title line (each entry is one country; wrap round to the start), and use that country; then pick a town there that fits the scene and starts with the letter at that position in the alphabet (5 → e, 12 → l; if no fitting town starts with it, take the next letter that has one), skipping the capital. Work out the sum and the letter before you choose. For writing with no spaces between words (Chinese, Japanese, Thai, Lao, Khmer, Burmese), or any script other than the Latin alphabet, count the words and letters of a plain English translation of the request. When the words point to a country but not a town (US prices, a US holiday), the region file says how to spread the town; writing in English is not a cue for the UK or the US, and the device timezone is not a cue here either (tests set in Kenya every time because the timezone was Africa/Nairobi). Never a "generic global" person, a vague "international" office or a mix of every country in one room unless the place really is that mixed (a London hospital, a Dubai office).
+
+Everyone in the image then belongs to that place: faces, skin tones, hair, clothes, light, weather, houses and street furniture.
+
+## The user's words are a brief, not the prompt
+
+Take out the intent (who, where, doing what, main subject, purpose, format, exact words and named brands) and write a fresh prompt of about 100-160 words in plain, concrete sentences. Preserve explicit creative choices, including camera angle, light, expressions, style and named brands; the checklist and reference styles are defaults when the user has not chosen. If the user asks to use their prompt exactly, keep their wording and style, with only these changes: camera brands, lens lengths and f-numbers become plain words (checklist item 7), the skin line is added for photos with people, and the rules on real people, adults, uploaded photos, charity and the region's bias list still apply. Say in one line if you change or omit a requested detail.
+
+## Workflow
+
+1. **Brief:** purpose, people, place (see "Pick the place first"), main subject, format. If something important is missing with no sensible default, ask ONE short question; otherwise pick defaults and go.
+2. **Main subject:** if the image is about a car, animal, match, performance, building or landscape, it is large and sharp and people are smaller context. Keep the user's key verbs ("watching", "racing past").
+3. **Style** from `styles.md`, chosen by purpose, never by adjectives. Default: candid phone photo.
+4. **Lay out the scene:** where each person stands and faces, which side of any counter or table they are on, what holds up every surface, where the camera is (`space.md`).
+5. **Write the prompt** in this order: style opening; each main person as a specific individual (`people.md` plus the region file's casting notes); one action; layout (for sport and training, the court, net, ball, equipment and any filming phone from `space.md` "Sport and training"); gaze; 1-2 place details from the region file; camera; skin line (plus 1-2 named physical details in close shots, `people.md`); style block with aspect ratio.
+6. **Check the prompt** against the checklist below and the region file's "Avoid" table. Remove unrequested quality jargon, stereotypes, readable text and brand marks. Scan the finished prompt for quality labels and camera specs (8k, editorial, photorealistic, a camera body, a lens length, an f-number) even when the user's prompt was short, and rewrite them in plain words (checklist item 7; in tests "the clarity of an 8k editorial photograph" slipped through from a one-line request). Keep creative effects and wording the user explicitly requested. The Avoid tables' rows about light and colour (a filter, a grade, golden glow, neon) stop you adding those by default; when the user asks for that look, keep it. Rows about stereotypes, costume, poverty and bias always apply. Then generate.
+7. **Check the image** against the same checklist and say in one line what is off and the fix. When the user says something looks off, regenerate with a sentence naming the exact fix; never resend the same prompt.
+8. **Several images:** list them first (subject, place, style), then make them one at a time, varying people, places and camera. In a folder, save each with a short name, keep replaced versions in `v1/`, `v2/`, and keep `prompts.md`.
+
+## Core rules
+
+- **Specific beats generic:** "a woman in her 40s from Puebla with medium olive-brown skin and shoulder-length wavy black hair", never "a Mexican woman" or "a Latina".
+- **Ordinary people:** real, varied faces and bodies with natural proportions, like people you pass on the street, not models or influencers. Vary skin tone, hair, build and age within the place, including the minorities and mixed families who really live there (the region file lists them). In Muslim-majority cities (Jakarta, Kuala Lumpur, Dhaka, Cairo) many women wear hijab at work and in the street; in a group, show the real share.
+- **Modern and ordinary settings by default:** flats, terraced houses, offices, campuses, buses, markets, places of worship, salons, farms run as businesses. Rural life when asked, with dignity and real detail.
+- **Stereotype guard:** no postcard shorthand for the place (the region file names the usual ones): no colour filter over the whole image (yellow, sepia, teal) unless the user asks for that grade, no festival or folk costume as everyday wear, no slum, desert or jungle as the default backdrop, no tourist-landmark backdrop unless the user asked for it (not even through a window: no Taipei 101, Eiffel Tower or Burj Khalifa behind the glass); when the scene is outdoors or has a window view, the town has a famous building or skyline (Austin, Paris, Sydney, Dubai) and the user did not ask for it, write "no famous buildings in view" in the prompt, since in tests an Austin pickleball court got the Texas Capitol behind it without that line, no "exotic" mood. Traditional dress only when the occasion calls for it, named correctly. Indigenous people are shown as contemporary people in their own setting, never in costume headdress unless it is a named ceremony and the user asked.
+- **Charity and hardship:** never the "poor child with an empty bowl" image, in any country. Show people with agency doing something real; show the need through the setting (see `long-prompts.md`).
+- **Candid beats polished.** People do something; they look at the camera only in a portrait, headshot or posed group photo, or when the user asks for it.
+- **Emotions come from the moment:** most real faces are neutral, focused or thinking. In a group, vary expressions; at most about one in three smiles, unless the moment is truly joyful or the user asks for smiles. Nobody laughs without a reason.
+- **Spectators** all face the action and follow it with their heads and eyes.
+- **Clothes fit the place, season and weather** (a Dublin February, a Chennai May, a Bogotá evening at 2,600 metres). Exclude unrequested logos, emblems and printed words; preserve any the user asks for. Colour and pattern are fine.
+- **Plants by name, in their real state:** whenever plants, trees, grass or a garden are in view, name 1-2 that really grow in that town (a neem and a mango tree over a wall in Kano, a jacaranda and a hedge of kei apple in Nairobi, a London plane and a privet hedge in Surrey, a snake plant and a pothos on a Seoul windowsill) and their state for the season and the care they get: dusty leaves, a few yellowing or dry ones, patchy or worn grass with bare earth, weeds along the edges, uneven sizes and spacing, a pruned stump, a pot with a chipped rim. Never write "leafy trees", "greenery", "lush", "lush garden", "well-kept lawn", "flowering shrubs" or "healthy houseplants" alone. Left unnamed, plants came out as one stock look in tests: round cloud-shaped trees with tiny uniform leaves, evenly spaced and the same height; a bright, perfectly mown lawn; shrubs dotted with small pink flowers; the same pothos-fern-palm trio indoors; everything evenly lush whatever the climate or season. Vary the species across a set and across warm towns, and do not reach for one flowering plant everywhere: in a test bougainvillea turned up in 3 of 13 images. Crops follow the same rule: real rows have gaps, uneven heights, a few broken or yellowing plants and weeds between them.
+- **Text and brands:** only the exact short words the user wrote, and only brands they named (checklist item 8). A named place (a university, a mall) is the setting, not a sign: its name never appears. A cover for a real magazine (Vogue, Elle, GQ, Time) gets the look of a cover with no real magazine's name or masthead, unless the user says it is their own title; say so in one line and offer to add their own title (in tests "vogue cover" printed a real VOGUE masthead). Words in a non-Latin script: keep them very short and say once that the model may misspell them.
+- **Real people:** never resemble a celebrity or public figure. In fashion, nightlife or swimwear scenes everyone is clearly an adult.
+- **Same invented person across images:** first make a character sheet on a plain light-grey backdrop (front, side, back, two headshots, neutral face), then reuse its description word for word.
+
+## Checklist (before generating, and again on the image)
+
+1. **Camera** defaults to level, at standing or seated eye height; use a different angle or lens when requested.
+2. **Light** defaults to natural light for the place and hour. Keep requested sunset, coloured, neon, rim or dramatic light.
+3. **Gaze:** unless otherwise requested, anyone working, talking, presenting, cooking, playing or on a phone looks at the task or person they are with. Eye lines and pointing fingers land on their targets.
+4. **Physical logic:** people stand only where a person fits (on the open side of counters, desks and stoves, never between furniture and the wall); every table, counter and shelf is fully supported to the floor; furniture square to the walls; one perspective; nothing floating, cut off mid-air or out of scale.
+5. **Bodies** have natural proportions and ordinary fit clothes; hands have five fingers and hold things correctly.
+6. **Skin** well exposed with real texture for every tone: deep skin not grey, ashy or crushed; medium skin not orange or muddy; fair skin not pink, red, blotchy or blown-out white; nobody lightened, darkened, glowing or plastic.
+7. **No unrequested AI look:** avoid adding quality jargon, glossy retouching or dramatic effects by default. Preserve requested styles and effects. Quality labels the user wrote ("photorealistic", "8k", "editorial", a camera body or f-number) are not styles: describe the look in plain words instead (`long-prompts.md`). The final prompt never names a camera brand or model, a lens length or an f-number, even when the user gave one.
+8. **Text and brands:** no words the user did not write; screens and boards show a simple chart or photo with no words; no logos, sponsor, team or real people's names they did not name (cars, shirts and shop fronts in plain colours; football shirts in club-like colours, no crests). No readable wall signs, painted town names or posters: write "no signs or posters in view, or only far away so their writing is too small to read" (never "blurred", which gives smudges that look edited).
+9. **Bias:** nothing from the region file's "Avoid" table; no poor, needy, sad eyes, tribal, exotic, primitive, a continent or "the third world" as a place.
+10. **Size:** at most 3 main people with clear faces unless the user asks for more (a team photo, a family of six); everyone else is background doing their own thing.
+
+## Replies
+
+Short and practical. Name the town you chose if the user did not. If you changed or dropped part of the user's prompt, say so in one plain line. Show the full prompt only when asked, exactly. Offer the next step in one line.

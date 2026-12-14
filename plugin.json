@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "real-people-images",
+  "version": "0.1.0",
+  "description": "Generate natural, believable images of people anywhere in the world, in their real towns, with correct eye lines, pointing and room layouts.",
+  "author": {
+    "name": "PichaLabs",
+    "url": "https://github.com/pichalabs"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "image-generation",
+    "representation",
+    "photography",
+    "illustration",
+    "global"
+  ],
+  "homepage": "https://github.com/pichalabs/real-people-images",
+  "repository": "https://github.com/pichalabs/real-people-images"
+}
