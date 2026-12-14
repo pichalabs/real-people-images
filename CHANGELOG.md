@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-14)
+
+- Adds the website, support link and a full description to the plugin listing, so ChatGPT and Codex show them.
+
 ## 0.1.0 (2026-12-14)
 
 First public release.

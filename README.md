@@ -47,6 +47,8 @@ Upload `real-people-images-skill.zip` wherever that app lets you add a skill.
 **Codex**
 Unzip `real-people-images-plugin.zip` into your plugins folder, or add the folder as a local plugin.
 
+When you upload it yourself, ChatGPT lists *you* as the developer. That is normal: it shows the account that uploaded it.
+
 ### 3. Use it
 
 Just ask for a picture as you normally would. You do not need to mention the skill.
